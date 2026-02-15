@@ -1,38 +1,28 @@
-import Navbar from "./components/Navbar";
-import Link from "next/link";
+"use client";
+
+import { useEffect, useState } from "react";
+import { Product, products } from "./lib/data";
 
 export default function Home() {
+  const [productsState, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    setProducts(products);
+  }, []);
+
   return (
-    <>
-      <Navbar />
+    <div className="min-h-screen bg-black text-white p-10">
+      <h1 className="text-3xl font-bold mb-8">Products</h1>
 
-      <main className="min-h-screen flex flex-col justify-center items-center text-center bg-gradient-to-hd from-black via-gray-900 to-black">
-
-        <h1 className="text-6xl font-extrabold rgb-text mb-6">
-          Premium E-Commerce
-        </h1>
-
-        <p className="text-gray-400 max-w-xl mb-10">
-          Luxury products. Premium experience. Advanced dashboard.
-        </p>
-
-        <div className="flex gap-6">
-          <Link
-            href="/product"
-            className="px-6 py-3 rounded-xl bg-gradient-to-h from-purple-500 to-cyan-500 hover:scale-110 transition duration-300 shadow-lg"
-          >
-            Explore Products
-          </Link>
-
-          <Link
-            href="/admin/login"
-            className="px-6 py-3 rounded-xl border border-cyan-500 hover:bg-cyan-500 hover:text-black transition duration-300"
-          >
-            Admin Panel
-          </Link>
-        </div>
-
-      </main>
-    </>
+      <div className="grid md:grid-cols-3 gap-8">
+        {productsState.map((item) => (
+          <div key={item.id} className="bg-white/10 p-6 rounded-xl">
+            <img src={item.image} className="h-40 w-full object-cover rounded-lg mb-4" />
+            <h2 className="text-xl font-semibold">{item.name}</h2>
+            <p className="text-pink-400">${item.price}</p>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

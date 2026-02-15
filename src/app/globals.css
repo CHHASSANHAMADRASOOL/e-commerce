@@ -3,7 +3,7 @@
 /* Background */
 body {
   background: black;
-  color: white;
+  color: #f0f0f0; /* Using a light gray instead of "yollow" */
 }
 
 /* RGB text effect */
@@ -18,4 +18,8 @@ body {
 @keyframes rgb {
   0% { background-position: 0% }
   100% { background-position: 200% }
+}
+body {
+  background: radial-gradient(circle at top left, #1a1a2e, #000000);
+  color: white;
 }

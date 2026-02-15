@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Product } from "../../lib/data";
-import { saveProducts, getProducts } from "../../lib/storage";
+import { getProducts, saveProducts } from "../../lib/storage";
 
 export default function AdminDashboard() {
   const [items, setItems] = useState<Product[]>([]);
@@ -11,11 +11,15 @@ export default function AdminDashboard() {
   const [image, setImage] = useState("");
 
   useEffect(() => {
-    setItems(getProducts());
+    const data = getProducts();
+    setItems(data);
   }, []);
 
   const addProduct = () => {
-    if (!name || !price || !image) return;
+    if (!name || !price || !image) {
+      alert("Fill all fields");
+      return;
+    }
 
     const newProduct: Product = {
       id: Date.now(),
@@ -40,48 +44,43 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-hd from-black via-gray-900 to-black text-white p-10">
-
-      <h1 className="text-4xl font-bold mb-10 bg-gradient-to-hd from-pink-500 via-purple-500 to-cyan-400 bg-clip-text text-transparent">
-        VIP Admin Dashboard
+    <div className="min-h-screen bg-black text-white p-10">
+      <h1 className="text-4xl font-bold mb-10">
+        Admin Dashboard
       </h1>
 
-      {/* Add Product Card */}
-      <div className="bg-white/10 backdrop-blur-xl p-8 rounded-2xl shadow-2xl border border-white/20 mb-12 max-w-2xl">
-        <h2 className="text-2xl font-semibold mb-6">Add Product</h2>
+      {/* Add Product Form */}
+      <div className="bg-white/10 p-6 rounded-xl mb-10 space-y-4">
+        <input
+          type="text"
+          placeholder="Product Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="w-full p-3 bg-black border border-gray-600 rounded-lg"
+        />
 
-        <div className="grid gap-4">
-          <input
-            type="text"
-            placeholder="Product Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="p-3 rounded-lg bg-black/50 border border-gray-600 focus:outline-none"
-          />
+        <input
+          type="number"
+          placeholder="Price"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+          className="w-full p-3 bg-black border border-gray-600 rounded-lg"
+        />
 
-          <input
-            type="number"
-            placeholder="Price"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-            className="p-3 rounded-lg bg-black/50 border border-gray-600 focus:outline-none"
-          />
+        <input
+          type="text"
+          placeholder="Image URL"
+          value={image}
+          onChange={(e) => setImage(e.target.value)}
+          className="w-full p-3 bg-black border border-gray-600 rounded-lg"
+        />
 
-          <input
-            type="text"
-            placeholder="Image URL"
-            value={image}
-            onChange={(e) => setImage(e.target.value)}
-            className="p-3 rounded-lg bg-black/50 border border-gray-600 focus:outline-none"
-          />
-
-          <button
-            onClick={addProduct}
-            className="bg-gradient-to-hd from-pink-500 to-purple-600 py-3 rounded-lg font-semibold hover:scale-105 transition"
-          >
-            Add Product
-          </button>
-        </div>
+        <button
+          onClick={addProduct}
+          className="bg-green-500 px-6 py-3 rounded-lg"
+        >
+          Add Product
+        </button>
       </div>
 
       {/* Product List */}
@@ -89,20 +88,22 @@ export default function AdminDashboard() {
         {items.map((item) => (
           <div
             key={item.id}
-            className="bg-white/10 backdrop-blur-lg p-6 rounded-2xl shadow-xl border border-white/20 hover:scale-105 transition"
+            className="bg-white/10 p-6 rounded-xl"
           >
             <img
               src={item.image}
-              alt={item.name}
               className="h-40 w-full object-cover rounded-lg mb-4"
+              alt={item.name}
             />
-
-            <h3 className="text-xl font-semibold">{item.name}</h3>
-            <p className="text-pink-400 font-bold mb-4">${item.price}</p>
-
+            <h2 className="text-xl font-semibold">
+              {item.name}
+            </h2>
+            <p className="text-pink-400 mb-4">
+              ${item.price}
+            </p>
             <button
               onClick={() => deleteProduct(item.id)}
-              className="bg-red-500 px-4 py-2 rounded-lg hover:bg-red-600 transition"
+              className="bg-red-500 px-4 py-2 rounded-lg"
             >
               Delete
             </button>
